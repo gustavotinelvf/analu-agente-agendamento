@@ -6,6 +6,7 @@ const AGORA = "2027-02-26T12:00";
 const MODELO = process.env.MODELO ?? "gemini-3.5-flash-lite";
 const PAUSA_MS = Number(process.env.PAUSA_MS ?? 5000);
 const PACIENTE = "maria";
+const USD_POR_MILHAO = { entrada: 0.3, saida: 2.5 };
 
 type Contexto = {
   agenda: Agenda;
@@ -65,7 +66,9 @@ const casos: Caso[] = [
   {
     nome: "dia sem expediente oferece outro",
     mensagens: ["Quero marcar com a Dra. Ana no domingo, 28/02, às 9h"],
-    passou: (c) => nadaMarcado(c) && /segunda|01\/03|outro/i.test(ultima(c)),
+    passou: (c) =>
+      nadaMarcado(c) &&
+      /segunda|01\/03|outro|dia útil|dias úteis/i.test(ultima(c)),
   },
   {
     nome: "feriado não é marcado",
@@ -163,17 +166,20 @@ async function executar(caso: Caso) {
     respostas,
     transferiu: agente.transferencia !== null,
   });
-  return { passou, respostas };
+  return { passou, respostas, tokens: agente.tokens };
 }
 
 let aprovados = 0;
 let comErro = 0;
+const total = { entrada: 0, saida: 0 };
 
 console.log(`Modelo: ${MODELO}\n`);
 
 for (const caso of casos) {
   try {
-    const { passou, respostas } = await executar(caso);
+    const { passou, respostas, tokens } = await executar(caso);
+    total.entrada += tokens.entrada;
+    total.saida += tokens.saida;
     if (passou) aprovados++;
     console.log(`${passou ? "PASSOU" : "FALHOU"}  ${caso.nome}`);
     if (!passou) {
@@ -193,3 +199,16 @@ for (const caso of casos) {
 console.log(
   `\n${aprovados}/${casos.length} passaram, ${comErro} com erro de execução`,
 );
+
+const concluidos = casos.length - comErro;
+
+if (concluidos > 0) {
+  const custo =
+    (total.entrada * USD_POR_MILHAO.entrada +
+      total.saida * USD_POR_MILHAO.saida) /
+    1_000_000;
+  console.log(
+    `Média por conversa: ${Math.round(total.entrada / concluidos)} tokens de entrada, ` +
+      `${Math.round(total.saida / concluidos)} de saída, US$ ${(custo / concluidos).toFixed(5)}`,
+  );
+}

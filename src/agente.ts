@@ -50,6 +50,7 @@ export function criarAgente({ modelo, agenda, pacienteId, agora }: Opcoes) {
   const sessao: Sessao = { confirmacoes: [], transferencia: null };
   const ferramentas = criarFerramentas(agenda, pacienteId, sessao);
   let historico: ModelMessage[] = [];
+  const tokens = { entrada: 0, saida: 0 };
 
   const estadoReal = () => {
     const consultas = agenda.listarDoPaciente(pacienteId);
@@ -67,6 +68,10 @@ export function criarAgente({ modelo, agenda, pacienteId, agora }: Opcoes) {
   };
 
   return {
+    get tokens() {
+      return { ...tokens };
+    },
+
     get transferencia() {
       return sessao.transferencia;
     },
@@ -95,6 +100,8 @@ export function criarAgente({ modelo, agenda, pacienteId, agora }: Opcoes) {
           tools: ferramentas,
           stopWhen: isStepCount(6),
         });
+        tokens.entrada += resultado.usage.inputTokens ?? 0;
+        tokens.saida += resultado.usage.outputTokens ?? 0;
         texto = resultado.text;
         novas = resultado.responseMessages;
       } catch (erro) {

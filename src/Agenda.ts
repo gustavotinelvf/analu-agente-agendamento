@@ -1,3 +1,5 @@
+import feriados from "./feriados.json";
+
 export type Consulta = {
   id: string;
   pacienteId: string;
@@ -15,6 +17,7 @@ export const clinica = {
     { id: "bruno", nome: "Dr. Bruno Fictício" },
   ],
   diasDeAtendimento: [1, 2, 3, 4, 5],
+  datasBloqueadas: feriados,
   turnos: [
     { inicio: 8 * 60, fim: 12 * 60 },
     { inicio: 14 * 60, fim: 18 * 60 },
@@ -44,7 +47,11 @@ function formatarHora(minutos: number): string {
 
 function grade(data: string): string[] {
   const instante = lerData(data);
-  if (instante === null) return [];
+  if (
+    instante === null ||
+    clinica.datasBloqueadas.some((bloqueio) => bloqueio.data === data)
+  )
+    return [];
   if (!clinica.diasDeAtendimento.includes(new Date(instante).getUTCDay()))
     return [];
 

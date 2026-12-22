@@ -34,6 +34,7 @@ function instrucoes(agora: string): string {
     `Agora é ${diaDaSemana}, ${agora}.`,
     `Profissionais: ${profissionais.join(", ")}.`,
     `Os dois atendem o mesmo serviço: ${clinica.servico.nome}, com ${clinica.servico.duracaoMinutos} minutos. Não há outra informação sobre diferenças entre eles.`,
+    `A clínica não atende em fins de semana nem nestas datas: ${clinica.datasBloqueadas.map(({ data, motivo }) => `${data} (${motivo})`).join(", ")}.`,
     "Responda em texto simples e curto, sem markdown.",
     "Só ofereça horários retornados por listar_horarios.",
     "Antes de marcar, remarcar ou cancelar, tenha certeza do profissional, do dia e da hora.",

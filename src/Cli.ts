@@ -1,7 +1,7 @@
 import { google } from "@ai-sdk/google";
 import { createInterface } from "node:readline/promises";
 import { criarAgenda } from "./agenda";
-import { criarAgente } from "./Agente";
+import { criarAgente } from "./agente";
 
 const FUSO_DA_CLINICA = "America/Maceio";
 

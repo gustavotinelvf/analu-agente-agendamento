@@ -1,0 +1,20 @@
+[
+  { "data": "2026-12-25", "motivo": "Natal" },
+  { "data": "2027-01-01", "motivo": "Confraternização Universal" },
+  { "data": "2027-02-08", "motivo": "Carnaval" },
+  { "data": "2027-02-09", "motivo": "Carnaval" },
+  { "data": "2027-03-17", "motivo": "Aniversário de Aracaju" },
+  { "data": "2027-03-26", "motivo": "Sexta-feira Santa" },
+  { "data": "2027-04-21", "motivo": "Tiradentes" },
+  { "data": "2027-05-01", "motivo": "Dia do Trabalho" },
+  { "data": "2027-05-27", "motivo": "Corpus Christi" },
+  { "data": "2027-06-24", "motivo": "São João" },
+  { "data": "2027-07-08", "motivo": "Emancipação de Sergipe" },
+  { "data": "2027-09-07", "motivo": "Independência do Brasil" },
+  { "data": "2027-10-12", "motivo": "Nossa Senhora Aparecida" },
+  { "data": "2027-11-02", "motivo": "Finados" },
+  { "data": "2027-11-15", "motivo": "Proclamação da República" },
+  { "data": "2027-11-20", "motivo": "Consciência Negra" },
+  { "data": "2027-12-08", "motivo": "Nossa Senhora da Conceição" },
+  { "data": "2027-12-25", "motivo": "Natal" }
+]

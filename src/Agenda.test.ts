@@ -41,6 +41,10 @@ describe("listar horários", () => {
     expect(horarios(SABADO)).toEqual([]);
   });
 
+  test("não oferece feriado", () => {
+    expect(horarios("2027-03-26")).toEqual([]);
+  });
+
   test("não oferece horário passado", () => {
     relogio = NOVE_HORAS;
     expect(horarios()[0]).toBe(`${SEGUNDA}T09:30`);

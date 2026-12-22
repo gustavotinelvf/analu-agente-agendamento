@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { MockLanguageModelV4 } from "ai/test";
 import { criarAgenda } from "./agenda";
-import { AVISO_DE_TRANSFERENCIA, criarAgente } from "./agente";
+import { AVISO_DE_TRANSFERENCIA, criarAgente } from "./Agente";
 
 const uso = {
   inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 },

@@ -1,7 +1,7 @@
 import { google } from "@ai-sdk/google";
 import { createInterface } from "node:readline/promises";
 import { criarAgenda } from "./agenda";
-import { criarAgente } from "./agente";
+import { criarAgente } from "./Agente";
 
 const FUSO_DA_CLINICA = "America/Maceio";
 
@@ -27,7 +27,7 @@ console.log('Digite sua mensagem ("sair" para encerrar).');
 
 while (true) {
   const mensagem = (await terminal.question("\nVocê: ")).trim();
-  if (mensagem === "sair") break;
+  if (mensagem.toLowerCase() === "sair") break;
   if (!mensagem) continue;
 
   try {
